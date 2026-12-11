@@ -1,7 +1,8 @@
 pandas
-numpy
-statsmodels
-seaborn
 matplotlib
 scikit-learn
 openpyxl
+plotly
+nbformat
+nbclient
+ipykernel

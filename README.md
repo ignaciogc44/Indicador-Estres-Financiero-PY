@@ -1,45 +1,29 @@
 # Indicador de estrés financiero
 
-Proyecto de portafolio orientado a estimar un indicador de estrés financiero con variables macroeconómicas y financieras. El análisis se realiza a partir de un trabajo realizado en la clase de Economía Monetaria, donde, de acuerdo con el trabajo de Cerro y Meloni (2004) y otra literatura sobre indicadores de alerta temprana, se construía un indicador de turbulencia de mercado "MTI" calculado usando la variación del tipo de cambio nominal, las reservas internacionales y las tasas de interés (cada uno dividido por su desvío estándar).
+Proyecto de Economía Monetaria que evalúa si las variables macroeconómicas rezagadas permiten distinguir meses de turbulencia financiera. La base abarca 234 meses, de enero de 2004 a junio de 2023.
 
-En este trabajo se toma como definición de turbulencia aquel mes donde el valor MTI fuera mayor al valor de un desvío estándar, siendo ese el caso en 26 de los 234 meses registrados.
+![Probabilidades fuera de muestra, tendencia y meses de crisis](indicador.png)
 
-Luego, se realiza una regresión logística que nos indica que tan probable es que un mes determinado se considere de turbulencia financiera.
+## Diseño y resultados
 
-## Contenido
+La etiqueta histórica `Crisis` se basa en el índice de turbulencia de mercado (MTI), que combina variaciones del tipo de cambio nominal, las reservas internacionales y las tasas de interés. La definición original del proyecto identifica 26 episodios mensuales.
 
-- [Indicador_estres.ipynb](Indicador_estres.ipynb): notebook principal con carga de datos, exploración, regresión logística y visualización de la serie estimada.
-- `Datos Modelo.xlsx`: base utilizada por el notebook.
-- `DatosLogit.xlsx`: salida generada con la probabilidad estimada y la tendencia suavizada.
+Se ajusta una regresión logística con regularización L2 y predictores rezagados al menos un mes. La imputación y el escalado se ajustan con los 162 meses de entrenamiento. La prueba temporal comprende 71 meses desde agosto de 2017, incluidos 13 episodios de crisis. La referencia usa la tasa de crisis del entrenamiento.
 
-## Qué hace el notebook
+| Modelo | Precisión promedio | ROC AUC | Brier ↓ |
+| --- | ---: | ---: | ---: |
+| Logit L2 | 0,370 | 0,662 | 0,154 |
+| Referencia | 0,183 | 0,500 | 0,160 |
 
+El logit mejora el ordenamiento de los episodios y reduce ligeramente el error cuadrático de las probabilidades. La evaluación es retrospectiva. Las revisiones de la base, los rezagos de publicación y la construcción histórica de la etiqueta limitan su uso como alerta operativa.
 
-1. Carga de datos desde archivo local o desde Google Colab.
-2. Exploración descriptiva y análisis de correlaciones.
-3. Estimación de una regresión logística para aproximar la probabilidad de crisis.
-4. Construcción y visualización de la serie estimada junto con una tendencia suavizada.
+## Reproducción
 
-## Requisitos
+El [notebook ejecutado](Indicador_estres.ipynb) contiene el análisis y el gráfico de Plotly. En Colab podés cargar `Datos Modelo.xlsx` cuando se solicite. En local, desde la carpeta del proyecto, ejecutá:
 
-El notebook fue pensado para ejecutarse en Python y utiliza:
-
-- pandas
-- numpy
-- statsmodels
-- seaborn
-- matplotlib
-- scikit-learn
-- openpyxl
-
-Instalar dependencias con:
-
-```bash
-pip install -r requirements.txt
+```powershell
+python -m pip install -r requirements.txt
+python construir_notebook.py
 ```
 
-## Ejecución
-
-Abrir [Indicador_estres.ipynb](Indicador_estres.ipynb) en Jupyter o en Google Colab y ejecutá las celdas en orden.
-
-Si se ejecuta localmente, el notebook intenta leer `Datos Modelo.xlsx` desde esta carpeta. En Colab, si el archivo no está disponible, permite cargarlo manualmente.
+El script regenera el notebook, la imagen, la vista HTML interactiva y `DatosLogit.xlsx` con las probabilidades y la tendencia del período de prueba.
