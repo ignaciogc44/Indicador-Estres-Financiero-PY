@@ -6,7 +6,7 @@ Proyecto de Economía Monetaria que evalúa si las variables macroeconómicas re
 
 ## Diseño y resultados
 
-La etiqueta histórica `Crisis` se basa en el índice de turbulencia de mercado (MTI), que combina variaciones del tipo de cambio nominal, las reservas internacionales y las tasas de interés. La definición original del proyecto identifica 26 episodios mensuales.
+La etiqueta histórica `Crisis` se basa en el índice de turbulencia de mercado (MTI). El trabajo de clase, inspirado en Cerro y Meloni (2004), combina variaciones del tipo de cambio nominal, las reservas internacionales y las tasas de interés, cada una dividida por su desvío estándar. La definición original identifica 26 meses cuyo MTI supera el valor de un desvío estándar.
 
 Se ajusta una regresión logística con regularización L2 y predictores rezagados al menos un mes. La imputación y el escalado se ajustan con los 162 meses de entrenamiento. La prueba temporal comprende 71 meses desde agosto de 2017, incluidos 13 episodios de crisis. La referencia usa la tasa de crisis del entrenamiento.
 
@@ -27,3 +27,23 @@ python construir_notebook.py
 ```
 
 El script regenera el notebook, la imagen, la vista HTML interactiva y `DatosLogit.xlsx` con las probabilidades y la tendencia del período de prueba.
+
+## Diccionario de variables
+
+| Variable | Descripción |
+| --- | --- |
+| i | Tasa de interés nominal |
+| Incremento M3 | Incremento mensual del M3 |
+| EMAE | Estimador Mensual de Actividad Económica |
+| DF | Déficit fiscal |
+| TCR | Tipo de cambio real |
+| TCR-M | Tipo de cambio promedio del mes menos su promedio histórico |
+| TCR-M-1 | TCR-M en el mes anterior |
+| DCC | Déficit de cuenta corriente |
+| DCC-1 | Déficit de cuenta corriente del mes anterior |
+| IPMP | Índice de precios de las materias primas |
+| Imp | Importaciones en millones de dólares |
+| Reservas | Reservas brutas del BCRA en millones de dólares |
+| Incremento Reservas | Variación porcentual anual de las reservas |
+| Res/Imp | Cociente entre reservas e importaciones |
+| Deuda ext | Deuda externa en millones de dólares |
