@@ -2,7 +2,9 @@
 
 Proyecto de Economía Monetaria que evalúa si las variables macroeconómicas rezagadas permiten distinguir meses de turbulencia financiera. La base abarca 234 meses, de enero de 2004 a junio de 2023.
 
-![Probabilidades fuera de muestra, tendencia y meses de crisis](indicador.png)
+![Probabilidad ajustada y tendencia del indicador histórico](indicador.png)
+
+El indicador histórico se ajusta con toda la muestra utilizable. La serie y su tendencia comienzan en el primer mes con predictores rezagados. El notebook presenta la prueba temporal en un gráfico aparte.
 
 ## Diseño y resultados
 
@@ -26,7 +28,7 @@ python -m pip install -r requirements.txt
 python construir_notebook.py
 ```
 
-El script regenera el notebook, la imagen, la vista HTML interactiva y `DatosLogit.xlsx` con las probabilidades y la tendencia del período de prueba.
+El script regenera el notebook, la imagen, la vista HTML interactiva y `DatosLogit.xlsx` con las probabilidades ajustadas y la tendencia histórica.
 
 ## Diccionario de variables
 
